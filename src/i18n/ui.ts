@@ -39,7 +39,10 @@ export interface Strings {
 	builtWith: string;
 	home: {
 		certifications: string;
+		/** Featured entries done as a job. */
 		work: string;
+		/** The other featured entries. */
+		projects: string;
 		earlier: string;
 		photoAlt: string;
 	};
@@ -135,6 +138,7 @@ const en: Strings = {
 	home: {
 		certifications: 'Certifications',
 		work: 'Work',
+		projects: 'Projects',
 		earlier: 'Earlier',
 		photoAlt: 'Enricco Gemha, in an OpenGiving T-shirt and a Behring Founders lanyard, demoing OpenGiving on his phone.',
 	},
@@ -237,7 +241,8 @@ const ptBR: Strings = {
 	builtWith: 'Feito com',
 	home: {
 		certifications: 'Certificações',
-		work: 'Projetos',
+		work: 'Trabalho',
+		projects: 'Projetos',
 		earlier: 'Anteriores',
 		photoAlt: 'Enricco Gemha, de camiseta da OpenGiving e cordão da Behring Founders, demonstrando a OpenGiving no celular.',
 	},
@@ -340,7 +345,8 @@ const esES: Strings = {
 	builtWith: 'Hecho con',
 	home: {
 		certifications: 'Certificaciones',
-		work: 'Proyectos',
+		work: 'Trabajo',
+		projects: 'Proyectos',
 		earlier: 'Anteriores',
 		photoAlt: 'Enricco Gemha, con una camiseta de OpenGiving y un lanyard de Behring Founders, mostrando OpenGiving en su móvil.',
 	},
@@ -443,7 +449,8 @@ const sv: Strings = {
 	builtWith: 'Byggt med',
 	home: {
 		certifications: 'Certifieringar',
-		work: 'Projekt',
+		work: 'Arbete',
+		projects: 'Projekt',
 		earlier: 'Tidigare',
 		photoAlt: 'Enricco Gemha, i en OpenGiving-t-shirt och ett Behring Founders-band, visar OpenGiving på sin telefon.',
 	},

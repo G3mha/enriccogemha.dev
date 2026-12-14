@@ -23,6 +23,10 @@ export const collections = {
 				.default([]),
 			/** Featured entries get a full block on the homepage; the rest are listed. */
 			featured: z.boolean().default(false),
+			/** A featured entry done as a job, at a company or at his own startup.
+			 *  These are listed under Work on the homepage, the other featured
+			 *  entries under Projects. */
+			job: z.boolean().default(false),
 			/** Lower sorts first. */
 			order: z.number().default(50),
 			/** Company, event or language logos shown with the project, in order. */

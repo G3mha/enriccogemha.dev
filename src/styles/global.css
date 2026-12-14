@@ -272,6 +272,30 @@ pre {
 	border-width: 0;
 }
 
+/* An image drawn once per theme: .on-light shows on the light paper and
+   .on-dark on the dark one, following the reader's choice like the colours. */
+.on-dark {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) .on-light {
+		display: none;
+	}
+
+	:root:not([data-theme='light']) .on-dark {
+		display: block;
+	}
+}
+
+:root[data-theme='dark'] .on-light {
+	display: none;
+}
+
+:root[data-theme='dark'] .on-dark {
+	display: block;
+}
+
 .skip-link {
 	position: absolute;
 	left: 0.75rem;

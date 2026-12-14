@@ -1,5 +1,7 @@
 ---
 import Moons from './Moons.astro';
+import Avatar from './Avatar.astro';
+import BrandIcon from './BrandIcon.astro';
 import { localeOf, localePath } from '../i18n';
 import { ui } from '../i18n/ui';
 
@@ -11,12 +13,12 @@ const t = ui[locale];
 <footer>
 	<div class="wrapper">
 		<div class="left">
-			<p>&copy; {year} Enricco Gemha</p>
+			<p class="owner"><Avatar />&copy; {year} Enricco Gemha</p>
 			<Moons />
 		</div>
 		<ul>
-			<li><a href="https://github.com/G3mha" rel="me noopener">GitHub</a></li>
-			<li><a href="https://www.linkedin.com/in/enriccogemha" rel="me noopener">LinkedIn</a></li>
+			<li><a href="https://github.com/G3mha" rel="me noopener"><BrandIcon name="github" />GitHub</a></li>
+			<li><a href="https://www.linkedin.com/in/enriccogemha" rel="me noopener"><BrandIcon name="linkedin" />LinkedIn</a></li>
 			<li><a href="mailto:me@enriccogemha.dev">me@enriccogemha.dev</a></li>
 			<li><a href={localePath(locale, '/privacy/')} data-privacy>{t.footer.privacy}</a></li>
 		</ul>
@@ -42,20 +44,39 @@ const t = ui[locale];
 	.left {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
+		align-items: center;
 		gap: 0.5rem 1.25rem;
+	}
+
+	/* The same avatar as the nav, beside the name it belongs to. */
+	.owner {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0;
+	}
+
+	.owner :global(.avatar) {
+		height: 2rem;
 	}
 
 	ul {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.5rem 1.25rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	/* The GitHub and LinkedIn marks sit on the text's centre line. Block-level
+	   flex, since an inline-flex link would take its baseline from the mark
+	   and ride about a pixel above the email and Privacy links. */
 	a {
+		display: flex;
+		align-items: center;
+		gap: 0.4em;
 		color: var(--ink-tertiary);
 		text-decoration: none;
 	}

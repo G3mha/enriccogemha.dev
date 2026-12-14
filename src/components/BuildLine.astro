@@ -38,11 +38,11 @@ const keys = ui.en.headline.phrases;
 	<button type="button" class="toggle" hidden>
 		<span class="when-running">
 			<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="0.5" width="2.8" height="9" /><rect x="6.2" y="0.5" width="2.8" height="9" /></svg>
-			<span>{t.pause}<span class="sr-only">{t.theHeadline}</span></span>
+			<span class="sr-only">{t.pause}{t.theHeadline}</span>
 		</span>
 		<span class="when-paused">
 			<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0.5 9.5 5 1.5 9.5Z" /></svg>
-			<span>{t.play}<span class="sr-only">{t.theHeadline}</span></span>
+			<span class="sr-only">{t.play}{t.theHeadline}</span>
 		</span>
 	</button>
 </div>
@@ -197,9 +197,13 @@ const keys = ui.en.headline.phrases;
 		}
 	}
 
+	/* Icon only, so it takes as little room as it can: a 24px target, the
+	   WCAG minimum. Its name, "Pause the headline", is for screen readers.
+	   Both icons share one cell, so toggling never changes its size. */
 	.toggle {
-		display: inline-flex;
-		align-items: center;
+		display: inline-grid;
+		place-items: center;
+		min-width: 1.5rem;
 		min-height: 1.5rem;
 		margin-top: 0.35rem;
 		padding: 0;
@@ -221,6 +225,7 @@ const keys = ui.en.headline.phrases;
 
 	.when-running,
 	.when-paused {
+		grid-area: 1 / 1;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45rem;
@@ -228,7 +233,7 @@ const keys = ui.en.headline.phrases;
 
 	.paused .when-running,
 	.build-line:not(.paused) .when-paused {
-		display: none;
+		visibility: hidden;
 	}
 
 	.toggle svg {

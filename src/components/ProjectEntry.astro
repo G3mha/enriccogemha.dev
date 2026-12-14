@@ -30,51 +30,84 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 ---
 
 <article class="entry">
+	{data.icon && <img class="entry-icon" src={data.icon} alt="" width="44" height="44" loading="lazy" decoding="async" />}
 	<div class="head">
-		{data.icon && <img class="entry-icon" src={data.icon} alt="" width="44" height="44" loading="lazy" decoding="async" />}
 		<h3><a href={localePath(locale, `/work/${id}/`)} data-preview={`${id}-opening`}>{data.title}</a></h3>
 		<Status status={data.status} />
 	</div>
-
 	<p class="period">{data.period}</p>
-	<p class="summary"><MarkedText text={data.summary} logos={data.logos} /></p>
-	{data.role && <p class="role">{data.role}</p>}
 
-	<Tags items={data.stack} />
-
-	{
-		stores.length > 0 && (
-			<ul class="stores">
-				{stores.map(({ href, badge }) => (
-					<li>
-						<a href={href} rel="noopener"><img class="badge" src={badge.src} alt={badge.name} width={badge.width} height={badge.height} loading="lazy" decoding="async" /><span class="sr-only">: {data.title}</span></a>
-					</li>
-				))}
-			</ul>
-		)
-	}
+	<div class="body">
+		<p class="summary"><MarkedText text={data.summary} logos={data.logos} /></p>
+		{data.role && <p class="role">{data.role}</p>}
+		<Tags items={data.stack} />
+	</div>
 
 	{
-		links.length > 0 && (
-			<ul class="links">
-				{links.map((link) => (
-					<li>
-						<a href={link.href} rel="noopener">
-							{link.label}
-						</a>
-					</li>
-				))}
-			</ul>
+		(stores.length > 0 || links.length > 0) && (
+			<div class="actions">
+				{stores.length > 0 && (
+					<ul class="stores">
+						{stores.map(({ href, badge }) => (
+							<li>
+								<a href={href} rel="noopener"><img class="badge" src={badge.src} alt={badge.name} width={badge.width} height={badge.height} loading="lazy" decoding="async" /><span class="sr-only">: {data.title}</span></a>
+							</li>
+						))}
+					</ul>
+				)}
+				{links.length > 0 && (
+					<ul class="links">
+						{links.map((link) => (
+							<li>
+								<a href={link.href} rel="noopener">
+									{link.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				)}
+			</div>
 		)
 	}
 </article>
 
 <style>
+	/* The icon hangs beside the name and the dates, and everything else lines
+	   up under the name. On phones the store badges and links follow the
+	   tags; from 48em they sit in a column on the right, beside the name and
+	   the dates, so they don't need rows of their own. */
 	.entry {
-		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
+		display: grid;
+		grid-template-columns: 2.75rem minmax(0, 1fr);
+		grid-template-areas:
+			'icon head'
+			'icon period'
+			'body body'
+			'actions actions';
+		gap: 0.6rem 1rem;
 		padding-block: 2rem;
+	}
+
+	/* The right column is at most 17rem, a little more than two badges side
+	   by side, so a long row of links wraps there instead of squeezing the
+	   name onto two lines. */
+	@media (min-width: 48em) {
+		.entry {
+			grid-template-columns: 2.75rem minmax(0, 1fr) fit-content(17rem);
+			grid-template-areas:
+				'icon head actions'
+				'icon period actions'
+				'. body body';
+		}
+
+		.actions {
+			align-items: flex-end;
+		}
+
+		.stores,
+		.links {
+			justify-content: flex-end;
+		}
 	}
 
 	/* A line between entries, none above the first. */
@@ -83,6 +116,8 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 	}
 
 	.head {
+		grid-area: head;
+		align-self: end;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -92,7 +127,8 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 	/* The 31% radius hides the white corners baked into OpenGiving's
 	   artwork and gives every icon the same shape. */
 	.entry-icon {
-		flex: none;
+		grid-area: icon;
+		align-self: center;
 		width: 2.75rem;
 		height: 2.75rem;
 		border: 1px solid var(--rule);
@@ -114,9 +150,24 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 	}
 
 	.period {
+		grid-area: period;
 		font-size: var(--text-sm);
 		color: var(--ink-tertiary);
 		margin: -0.3rem 0 0;
+	}
+
+	.body {
+		grid-area: body;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+
+	.actions {
+		grid-area: actions;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
 	}
 
 	.summary {
@@ -136,7 +187,7 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
-		margin: 0.25rem 0 0;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -151,7 +202,7 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.4rem 1.25rem;
-		margin: 0.25rem 0 0;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 		font-size: var(--text-base);

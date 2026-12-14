@@ -186,9 +186,19 @@ const work = (id: string) => localePath(locale, `/work/${id}/`);
 		color: var(--ink-tertiary);
 	}
 
+	/* From 42em the list is three columns, the name, the summary and the
+	   dates, and every row uses the list's columns (subgrid), so the date
+	   column is as wide as the widest date and the summaries all end at the
+	   same line. */
 	@media (min-width: 42em) {
+		.compact {
+			display: grid;
+			grid-template-columns: 12rem minmax(0, 1fr) auto;
+		}
+
 		.compact li {
-			grid-template-columns: 12rem 1fr auto;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
 			align-items: baseline;
 		}
 

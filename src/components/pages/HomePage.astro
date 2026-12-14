@@ -38,10 +38,6 @@ const work = (id: string) => localePath(locale, `/work/${id}/`);
 <BaseLayout>
 	<div class="wrapper stack gap-16 lg:gap-24">
 		<header class="intro">
-			<div class="intro-text">
-				<BuildLine />
-				<slot name="intro" />
-			</div>
 			<img
 				src="/assets/demoing-opengiving.jpg"
 				alt={t.home.photoAlt}
@@ -50,6 +46,10 @@ const work = (id: string) => localePath(locale, `/work/${id}/`);
 				decoding="async"
 				fetchpriority="high"
 			/>
+			<div class="intro-text">
+				<BuildLine />
+				<slot name="intro" />
+			</div>
 		</header>
 		<ProjectPreviews ids={['opengiving', 'zeropunch', 'pinpag-capstone', 'robocup']} openings={projects.map((p) => p.id)} />
 		<LogoCards ids={['school-brown', 'school-harvard', 'school-insper', 'org-nfx']} />
@@ -109,22 +109,42 @@ const work = (id: string) => localePath(locale, `/work/${id}/`);
 	/* On narrow screens the photo sits above the greeting at avatar size,
 	   so the first thing on the page is still a face and a name. */
 	.intro img {
-		order: -1;
 		width: 7.5rem;
 		border: 1px solid var(--rule);
 	}
 
+	/* From 48em up the photo floats at the top right and the intro wraps
+	   around it: beside it while it lasts, then across the full width below
+	   it, as on About. A float only wraps plain block text, so the intro drops
+	   its flex column here and spaces its parts with margins, and it loses the
+	   line-length cap that would keep the lines below the photo narrow. The
+	   headline beside the photo gets the same width the grid column gave it,
+	   so it wraps as before. */
 	@media (min-width: 48em) {
 		.intro {
-			grid-template-columns: minmax(0, 1fr) 13rem;
-			gap: 3.5rem;
-			align-items: start;
+			display: flow-root;
 		}
 
 		.intro img {
-			order: 0;
-			width: 100%;
-			margin-top: 0.75rem;
+			float: right;
+			width: 13rem;
+			margin: 0.75rem 0 1rem 3.5rem;
+		}
+
+		.intro-text {
+			display: block;
+			max-width: none;
+		}
+
+		/* Global, since the paragraphs come from src/copy/ through the slot. */
+		.intro-text > :global(* + *) {
+			margin-top: 1.1rem;
+		}
+
+		/* The headline's script sits between it and the opening paragraph, so
+		   the paragraph is picked by its class, not as the headline's sibling. */
+		.intro-text > :global(.lede) {
+			margin-top: 1.5rem;
 		}
 	}
 

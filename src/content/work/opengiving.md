@@ -23,8 +23,6 @@ links:
     href: https://play.google.com/store/apps/details?id=me.opengiving.android
   - label: opengiving.us
     href: https://opengiving.us
-  - label: Public API schema
-    href: https://api.opengiving.us/openapi.json
 ---
 
 A Next.js web app, a SwiftUI iOS app, a Kotlin Android app, and a FastAPI backend.

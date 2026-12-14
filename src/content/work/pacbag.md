@@ -4,7 +4,7 @@ summary: An iOS app that tracks what’s in each bag and weighs it against the a
 status: live
 period: "2025"
 role: Sole author.
-featured: false
+featured: true
 icon: /assets/app-icon-pacbag.jpg
 order: 5
 stack:

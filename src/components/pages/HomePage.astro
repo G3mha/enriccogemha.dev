@@ -7,7 +7,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectEntry from '../ProjectEntry.astro';
 import Status from '../Status.astro';
-import DaeroLogo from '../DaeroLogo.astro';
 import RoboCupLogo from '../RoboCupLogo.astro';
 import BuildLine from '../BuildLine.astro';
 import PinPagLogo from '../PinPagLogo.astro';
@@ -31,56 +30,7 @@ const featured = projects.filter((p) => p.data.featured);
 const listLogos = { robocup: RoboCupLogo, pinpag: PinPagLogo, lua: LuaLogo, swift: SwiftLogo, deepracer: DeepRacerLogo } as const;
 const rest = projects.filter((p) => !p.data.featured);
 
-// Each app once, with every store it's on. The name opens the project page,
-// and on hover or focus the opening of its write-up (see ProjectPreviews); the
-// store links open the listings.
-const apps = [
-	{
-		name: 'OpenGiving',
-		id: 'opengiving',
-		icon: '/assets/app-icon-opengiving.jpg',
-		stores: [
-			{ label: 'App Store', href: 'https://apps.apple.com/us/app/opengiving-donate-shop/id6756851957' },
-			{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=me.opengiving.android' },
-		],
-	},
-	{
-		name: 'Trophy Rooms',
-		id: 'trophy-rooms',
-		icon: '/assets/app-icon-trophy-rooms.jpg',
-		stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/trophy-rooms/id6799829599' }],
-	},
-	{
-		name: 'PacBag',
-		id: 'pacbag',
-		icon: '/assets/app-icon-pacbag.jpg',
-		stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/pacbag-digital-luggage/id6749021887' }],
-	},
-	{
-		name: 'Flags',
-		id: 'flags',
-		icon: '/assets/app-icon-flags.jpg',
-		stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/flags-widgets-faces/id6816513180' }],
-	},
-	{
-		name: 'ZeroPunch',
-		id: 'zeropunch',
-		icon: '/assets/app-icon-zeropunch.jpg',
-		mark: 'daero',
-		stores: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/id6753096907' }],
-	},
-] as const;
-
 const work = (id: string) => localePath(locale, `/work/${id}/`);
-
-// Apple's and Google's official badges, in the page's language. Neither store
-// allows its icon beside a text link, only these. Both are 40px tall: Apple's
-// minimum onscreen, and Google asks for its badge to be no smaller than an
-// App Store badge beside it.
-const badges = {
-	'App Store': { src: `/assets/badges/app-store-${locale}.svg`, width: 120, height: 40 },
-	'Google Play': { src: `/assets/badges/google-play-${locale}.png`, width: 564, height: 168 },
-} as const;
 ---
 
 <BaseLayout>
@@ -101,30 +51,6 @@ const badges = {
 		</header>
 		<ProjectPreviews ids={['opengiving', 'zeropunch', 'pinpag-capstone', 'robocup']} openings={projects.map((p) => p.id)} />
 		<LogoCards ids={['school-brown', 'school-harvard', 'school-insper', 'org-nfx']} />
-
-		<section class="stack gap-4" aria-labelledby="shipped-heading">
-			<h2 class="section-label" id="shipped-heading">{t.home.install}</h2>
-			<ul class="apps">
-				{
-					apps.map((app) => (
-						<li>
-							<img class="app-icon" src={app.icon} alt="" width="44" height="44" loading="lazy" decoding="async" />
-							<div class="app-text">
-								<a class="app-name" href={work(app.id)} data-preview={`${app.id}-opening`}>{app.name}</a>
-								<span class="app-about">{t.home.apps[app.id]}{'mark' in app && app.mark === 'daero' && <> <DaeroLogo />.</>}</span>
-							</div>
-							<ul class="stores">
-								{app.stores.map((store) => (
-									<li>
-										<a href={store.href} rel="noopener"><img class="badge" src={badges[store.label].src} alt={store.label} width={badges[store.label].width} height={badges[store.label].height} loading="lazy" decoding="async" /><span class="sr-only">: {app.name}</span></a>
-									</li>
-								))}
-							</ul>
-						</li>
-					))
-				}
-			</ul>
-		</section>
 
 		<section class="stack gap-4" aria-labelledby="certifications-heading">
 			<h2 class="section-label" id="certifications-heading">{t.home.certifications}</h2>
@@ -192,90 +118,6 @@ const badges = {
 			order: 0;
 			width: 100%;
 			margin-top: 0.75rem;
-		}
-	}
-
-	/* One row per app, divided like the Earlier list below it. On wide screens
-	   the store links sit at the end of the row; on narrow ones they drop under
-	   the description. */
-	.apps {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.apps > li {
-		display: grid;
-		grid-template-columns: 2.75rem minmax(0, 1fr);
-		align-items: start;
-		gap: 0.35rem 1rem;
-		padding-block: 0.9rem;
-	}
-
-	.apps > li + li {
-		border-top: 1px solid var(--rule);
-	}
-
-	/* OpenGiving's artwork has its own rounded corners with white outside
-	   them, starting 31% in from each corner. Masking every icon at 31%
-	   hides that white and gives the three the same shape. */
-	.app-icon {
-		grid-row: span 2;
-		width: 2.75rem;
-		height: 2.75rem;
-		border: 1px solid var(--rule);
-		border-radius: 31%;
-	}
-
-	.app-text {
-		display: grid;
-		gap: 0.1rem;
-	}
-
-	.app-name {
-		font-weight: 600;
-		color: var(--ink);
-		text-decoration: none;
-	}
-
-	.app-name:hover {
-		color: var(--accent);
-	}
-
-	.app-about {
-		font-size: var(--text-base);
-		color: var(--ink-tertiary);
-	}
-
-	/* Both stores ask for clear space of a quarter of the badge's height
-	   around it, so badges sit at least 10px apart. */
-	.stores {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.badge {
-		display: block;
-		height: 2.5rem;
-		width: auto;
-	}
-
-	@media (min-width: 42em) {
-		.apps > li {
-			grid-template-columns: 2.75rem minmax(0, 1fr) auto;
-			align-items: center;
-		}
-
-		.app-icon {
-			grid-row: auto;
-		}
-
-		.stores {
-			justify-content: flex-end;
 		}
 	}
 

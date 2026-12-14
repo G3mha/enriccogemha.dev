@@ -3,12 +3,30 @@ import type { Work } from '../data/work';
 import Status from './Status.astro';
 import Tags from './Tags.astro';
 import MarkedText from './MarkedText.astro';
+import { localeOf } from '../i18n';
 
 interface Props {
 	project: Work;
 }
 
 const { data, id } = Astro.props.project;
+const locale = localeOf(Astro.url.pathname);
+
+// Store links show Apple's and Google's official badges, in the page's
+// language. Neither store allows its icon beside a text link, only these. Both
+// are 40px tall: Apple's minimum onscreen, and Google asks for its badge to be
+// no smaller than an App Store badge beside it. They're found by address, since
+// a translation can relabel a link.
+const badges = [
+	{ host: 'apps.apple.com', name: 'App Store', src: `/assets/badges/app-store-${locale}.svg`, width: 120, height: 40 },
+	{ host: 'play.google.com', name: 'Google Play', src: `/assets/badges/google-play-${locale}.png`, width: 564, height: 168 },
+];
+const badgeFor = (href: string) => badges.find((b) => href.startsWith(`https://${b.host}/`));
+const stores = data.links.flatMap((link) => {
+	const badge = badgeFor(link.href);
+	return badge ? [{ href: link.href, badge }] : [];
+});
+const links = data.links.filter((link) => !badgeFor(link.href));
 ---
 
 <article class="entry">
@@ -25,9 +43,21 @@ const { data, id } = Astro.props.project;
 	<Tags items={data.stack} />
 
 	{
-		data.links.length > 0 && (
+		stores.length > 0 && (
+			<ul class="stores">
+				{stores.map(({ href, badge }) => (
+					<li>
+						<a href={href} rel="noopener"><img class="badge" src={badge.src} alt={badge.name} width={badge.width} height={badge.height} loading="lazy" decoding="async" /><span class="sr-only">: {data.title}</span></a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+
+	{
+		links.length > 0 && (
 			<ul class="links">
-				{data.links.map((link) => (
+				{links.map((link) => (
 					<li>
 						<a href={link.href} rel="noopener">
 							{link.label}
@@ -59,8 +89,8 @@ const { data, id } = Astro.props.project;
 		gap: 0.5rem 1rem;
 	}
 
-	/* Same size and shape as the icons in Things you can install. The 31%
-	   radius hides the white corners baked into OpenGiving's artwork. */
+	/* The 31% radius hides the white corners baked into OpenGiving's
+	   artwork and gives every icon the same shape. */
 	.entry-icon {
 		flex: none;
 		width: 2.75rem;
@@ -98,6 +128,23 @@ const { data, id } = Astro.props.project;
 		max-width: var(--measure);
 		font-size: var(--text-base);
 		color: var(--ink-tertiary);
+	}
+
+	/* Both stores ask for clear space of a quarter of the badge's height
+	   around it, so badges sit at least 10px apart. */
+	.stores {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin: 0.25rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.badge {
+		display: block;
+		height: 2.5rem;
+		width: auto;
 	}
 
 	.links {

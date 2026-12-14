@@ -3,7 +3,6 @@ title: Trophy Rooms
 summary: A single platform to track all the achievements you conquered, and a single house for tracking your entire video game collection.
 status: live
 period: 2025 – 2026
-role: Sole author of the API, the web app and the iOS app.
 featured: true
 icon: /assets/app-icon-trophy-rooms.jpg
 order: 6

@@ -1,7 +1,6 @@
 ---
 title: Trophy Rooms
 summary: En enda plattform för att hålla koll på alla prestationer du har erövrat, och ett enda hem för att hålla koll på hela din tv-spelssamling.
-role: Ensam upphovsman till API:et, webbappen och iOS-appen.
 links:
   - trophyrooms.org
   - App Store

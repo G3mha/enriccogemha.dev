@@ -38,13 +38,10 @@ export interface Strings {
 	status: { live: string; paused: string; unreleased: string; archived: string };
 	builtWith: string;
 	home: {
-		install: string;
 		certifications: string;
 		work: string;
 		earlier: string;
 		photoAlt: string;
-		/** The one-line description under each app in Things you can install. */
-		apps: Record<'opengiving' | 'trophy-rooms' | 'pacbag' | 'flags' | 'zeropunch', string>;
 	};
 	about: {
 		title: string;
@@ -136,18 +133,10 @@ const en: Strings = {
 	status: { live: 'Live', paused: 'Paused', unreleased: 'Built, not released', archived: 'Archived' },
 	builtWith: 'Built with',
 	home: {
-		install: 'Things you can install',
 		certifications: 'Certifications',
 		work: 'Work',
 		earlier: 'Earlier',
 		photoAlt: 'Enricco Gemha, in an OpenGiving T-shirt and a Behring Founders lanyard, demoing OpenGiving on his phone.',
-		apps: {
-			opengiving: 'Buy and sell goods and services. It all helps someone in need.',
-			'trophy-rooms': 'Tracks your achievements and game collection.',
-			pacbag: 'Tracks what’s in each bag and weighs it against the airline limit.',
-			flags: 'Puts a country flag on your watch face, lock screen or home screen.',
-			zeropunch: 'A field app for construction crews, built at',
-		},
 	},
 	about: {
 		title: 'About | Enricco Gemha',
@@ -247,18 +236,10 @@ const ptBR: Strings = {
 	status: { live: 'No ar', paused: 'Pausado', unreleased: 'Pronto, não lançado', archived: 'Arquivado' },
 	builtWith: 'Feito com',
 	home: {
-		install: 'Coisas que você pode instalar',
 		certifications: 'Certificações',
 		work: 'Projetos',
 		earlier: 'Anteriores',
 		photoAlt: 'Enricco Gemha, de camiseta da OpenGiving e cordão da Behring Founders, demonstrando a OpenGiving no celular.',
-		apps: {
-			opengiving: 'Compre e venda produtos e serviços. Tudo ajuda alguém que precisa.',
-			'trophy-rooms': 'Acompanha suas conquistas e sua coleção de jogos.',
-			pacbag: 'Registra o que vai em cada mala e compara o peso com o limite da companhia aérea.',
-			flags: 'Coloca a bandeira de um país no mostrador do relógio, na tela de bloqueio ou na tela inicial.',
-			zeropunch: 'Um app de campo para equipes de obra, feito na',
-		},
 	},
 	about: {
 		title: 'Sobre | Enricco Gemha',
@@ -358,18 +339,10 @@ const esES: Strings = {
 	status: { live: 'En línea', paused: 'En pausa', unreleased: 'Hecho, sin publicar', archived: 'Archivado' },
 	builtWith: 'Hecho con',
 	home: {
-		install: 'Cosas que puedes instalar',
 		certifications: 'Certificaciones',
 		work: 'Proyectos',
 		earlier: 'Anteriores',
 		photoAlt: 'Enricco Gemha, con una camiseta de OpenGiving y un lanyard de Behring Founders, mostrando OpenGiving en su móvil.',
-		apps: {
-			opengiving: 'Compra y vende bienes y servicios. Todo ayuda a alguien que lo necesita.',
-			'trophy-rooms': 'Lleva el registro de tus logros y de tu colección de juegos.',
-			pacbag: 'Registra lo que llevas en cada maleta y compara el peso con el límite de la aerolínea.',
-			flags: 'Pone la bandera de un país en la esfera del reloj, en la pantalla de bloqueo o en la de inicio.',
-			zeropunch: 'Una app de campo para cuadrillas de obra, hecha en',
-		},
 	},
 	about: {
 		title: 'Sobre mí | Enricco Gemha',
@@ -469,18 +442,10 @@ const sv: Strings = {
 	status: { live: 'I drift', paused: 'Pausat', unreleased: 'Byggt, inte släppt', archived: 'Arkiverat' },
 	builtWith: 'Byggt med',
 	home: {
-		install: 'Saker du kan installera',
 		certifications: 'Certifieringar',
 		work: 'Projekt',
 		earlier: 'Tidigare',
 		photoAlt: 'Enricco Gemha, i en OpenGiving-t-shirt och ett Behring Founders-band, visar OpenGiving på sin telefon.',
-		apps: {
-			opengiving: 'Köp och sälj varor och tjänster. Allt hjälper någon som behöver det.',
-			'trophy-rooms': 'Håller koll på dina prestationer och din spelsamling.',
-			pacbag: 'Håller koll på vad som ligger i varje väska och väger det mot flygbolagets gräns.',
-			flags: 'Sätter en nationsflagga på urtavlan, låsskärmen eller hemskärmen.',
-			zeropunch: 'En fältapp för byggarbetslag, byggd på',
-		},
 	},
 	about: {
 		title: 'Om mig | Enricco Gemha',

@@ -1,7 +1,7 @@
 ---
 title: Flags
 summary: An iOS and watchOS app that puts a country flag on your watch face, lock screen, or home widget.
-status: unreleased
+status: live
 period: "2026"
 role: Sole authorship, 4 days long dev.
 featured: true
@@ -15,6 +15,8 @@ stack:
   - Fastlane
   - GitHub Actions
 links:
+  - label: App Store
+    href: https://apps.apple.com/us/app/flags-widgets-faces/id6816513180
   - label: Source
     href: https://github.com/G3mha/flags-ios
 ---
@@ -39,4 +41,4 @@ Finding that took longer than fixing it, which is the usual ratio.
 
 252 countries and territories, 248 with bundled artwork and 4 falling back to emoji, grouped into five continents with none left ungrouped. One archive carries four targets: the iOS app, its widget extension, the watch app and its complication extension. 63 tests, all passing, covering the registry and favourites layer.
 
-It isn't on the App Store. The build is archived and the listing is uploaded, and until Apple approves it the honest word is unreleased.
+Apple approved it, and it's on the App Store.

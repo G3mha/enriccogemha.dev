@@ -11,9 +11,10 @@
  *   below it moves while it types.
  * - Screen readers get the whole list once, as a sentence, and the typing is
  *   hidden from them.
- * - A Pause button appears under the heading. Anything that moves on its own
- *   for more than five seconds needs a way to stop it (WCAG 2.2.2). Pausing
- *   shows the whole current phrase, never a half-typed one.
+ * - A Pause button sits at the end of the heading's first line. Anything that
+ *   moves on its own for more than five seconds needs a way to stop it
+ *   (WCAG 2.2.2). Pausing shows the whole current phrase, never a half-typed
+ *   one.
  *
  * The loop also waits while the tab is hidden, the heading is off screen, or
  * reduced motion is switched on after the page has loaded.
@@ -38,11 +39,11 @@ const keys = ui.en.headline.phrases;
 	<button type="button" class="toggle" hidden>
 		<span class="when-running">
 			<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="0.5" width="2.8" height="9" /><rect x="6.2" y="0.5" width="2.8" height="9" /></svg>
-			<span>{t.pause}<span class="sr-only">{t.theHeadline}</span></span>
+			<span class="sr-only">{t.pause}{t.theHeadline}</span>
 		</span>
 		<span class="when-paused">
 			<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0.5 9.5 5 1.5 9.5Z" /></svg>
-			<span>{t.play}<span class="sr-only">{t.theHeadline}</span></span>
+			<span class="sr-only">{t.play}{t.theHeadline}</span>
 		</span>
 	</button>
 </div>
@@ -197,11 +198,53 @@ const keys = ui.en.headline.phrases;
 		}
 	}
 
+	/* The Pause button sits on the heading's first baseline, at its right end.
+	   The first line is the one place that doesn't move: under the heading is
+	   the height reserved for the longest phrase, so a button there floats a
+	   blank line away whenever the phrase fits on one line. The button and the
+	   heading share one cell, and the button never takes width from the
+	   phrases, which would cost a line at some widths. */
+	.build-line.animates {
+		display: grid;
+		align-items: first baseline;
+	}
+
+	.animates > * {
+		grid-area: 1 / 1;
+	}
+
+	.animates .toggle {
+		justify-self: end;
+	}
+
+	/* On phones the first line is only "I build", so a 1px-tall float there
+	   makes room for the button without changing how anything wraps. */
+	@media not all and (min-width: 48em) {
+		.animates .words::before,
+		.ghost::before {
+			content: '';
+			float: right;
+			width: 2.25rem;
+			height: 1px;
+		}
+	}
+
+	/* Beside the photo it sits just past the heading, in the gap before the
+	   photo column, so the phrases keep the column's full width. */
+	@media (min-width: 48em) {
+		.animates .toggle {
+			margin-right: -2.25rem;
+		}
+	}
+
+	/* Icon only, so it takes as little of the first line as it can: a 24px
+	   target, the WCAG minimum. Its name, "Pause the headline", is for screen
+	   readers. Both icons share one cell, so toggling never changes its size. */
 	.toggle {
-		display: inline-flex;
-		align-items: center;
+		display: inline-grid;
+		place-items: center;
+		min-width: 1.5rem;
 		min-height: 1.5rem;
-		margin-top: 0.35rem;
 		padding: 0;
 		border: 0;
 		background: none;
@@ -221,6 +264,7 @@ const keys = ui.en.headline.phrases;
 
 	.when-running,
 	.when-paused {
+		grid-area: 1 / 1;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45rem;
@@ -228,7 +272,7 @@ const keys = ui.en.headline.phrases;
 
 	.paused .when-running,
 	.build-line:not(.paused) .when-paused {
-		display: none;
+		visibility: hidden;
 	}
 
 	.toggle svg {

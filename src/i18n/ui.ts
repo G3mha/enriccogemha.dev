@@ -61,7 +61,7 @@ export interface Strings {
 	notFound: { title: string; description: string; heading: string };
 	project: { back: string; when: string; myPart: string; titleSuffix: string };
 	certs: {
-		/** "Verify on" before the verifier's name. */
+		/** "Verify on" before the verifier's name, read out for the verify arrow. */
 		verifyOn: string;
 		/** "Exam domains from {owner} {code} {guide}." */
 		domainsFrom: (owner: string, code: string, guide: string) => string;

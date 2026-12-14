@@ -4,9 +4,14 @@
  * renewal or a new credential is edited in one place. Each page wraps it in
  * its own section and heading.
  *
- * Hovering a badge or its verify link, or focusing the link, opens a card with
+ * The arrow after each name links to the issuer's verification page. Its
+ * accessible name says where it goes ("Verify on Credly"), since the arrow
+ * alone doesn't. A no-break space keeps it on the same line as the name's last
+ * word, and padding gives it a bigger target than the glyph.
+ *
+ * Hovering a badge or its arrow, or focusing the arrow, opens a card with
  * what the exam covers, as the issuer's own guide lists it. That isn't on the
- * verification page, so the card is readable by screen readers and the link
+ * verification page, so the card is readable by screen readers and the arrow
  * points at it with aria-describedby.
  */
 import PreviewCard from './PreviewCard.astro';
@@ -158,14 +163,15 @@ const certifications = [
 		certifications.map((cert) => (
 			<li>
 				{/* The badge is a second way to click through for the mouse. Keyboard
-				    and screen-reader users get the one text link below instead. */}
+				    and screen-reader users get the one arrow link by the name instead. */}
 				<a class="cert-badge" href={cert.verify} rel="noopener" tabindex="-1" aria-hidden="true" data-preview={`cert-${cert.id}`}>
 					<img src={cert.badge} alt="" width={cert.width} height={cert.height} loading="lazy" decoding="async" />
 				</a>
 				<div class="cert-text">
-					<span class="cert-name">{cert.name}</span>
+					<span class="cert-name">
+						{cert.name}{' '}<a class="cert-verify" href={cert.verify} rel="noopener" data-preview={`cert-${cert.id}`} aria-describedby={`preview-cert-${cert.id}`} aria-label={`${t.verifyOn} ${cert.verifier}`}><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M2 10 10 2M3.5 2H10v6.5" /></svg></a>
+					</span>
 					<span class="cert-dates">{cert.dates}</span>
-					<a href={cert.verify} rel="noopener" data-preview={`cert-${cert.id}`} aria-describedby={`preview-cert-${cert.id}`}>{t.verifyOn} {cert.verifier}</a>
 				</div>
 			</li>
 		))
@@ -234,6 +240,19 @@ const certifications = [
 	.cert-name {
 		font-weight: 600;
 		color: var(--ink);
+	}
+
+	.cert-verify {
+		display: inline-block;
+		padding: 0.3em 0.3em 0.3em 0.15em;
+		margin: -0.3em -0.3em -0.3em -0.15em;
+		line-height: 0;
+		vertical-align: 0;
+	}
+
+	.cert-verify svg {
+		width: 0.8em;
+		height: 0.8em;
 	}
 
 	.cert-dates {

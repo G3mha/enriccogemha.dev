@@ -1,6 +1,7 @@
 ---
 title: AWS DeepRacer
 summary: En modell för förstärkningsinlärning för autonom racing som kom på plats 37 av omkring 3 940 förare i AWS öppna kval i oktober 2022.
+period: hösten 2022
 role: Ledare för Insper Dynamics DeepRacer-lag.
 links:
   - Slutställning (communityns arkiv av AWS resultattavla)

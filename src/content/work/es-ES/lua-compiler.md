@@ -1,6 +1,7 @@
 ---
 title: Compilador de Lua, escrito en Swift
 summary: Tokenizador, parser de descenso recursivo, tabla de símbolos y generador de código, que produce ensamblador x86.
+period: otoño de 2024
 role: Autor único.
 links:
   - Código fuente

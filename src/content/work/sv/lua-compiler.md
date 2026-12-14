@@ -1,6 +1,7 @@
 ---
 title: Lua-kompilator, skriven i Swift
 summary: Tokeniserare, rekursiv nedstigningsparser, symboltabell och kodgenerator som producerar x86-assembler.
+period: hösten 2024
 role: Ensam upphovsman.
 links:
   - Källkod

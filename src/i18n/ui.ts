@@ -51,7 +51,6 @@ export interface Strings {
 		description: string;
 		heading: string;
 		how: string;
-		now: string;
 		tools: string;
 		certifications: string;
 		elsewhere: string;
@@ -147,7 +146,6 @@ const en: Strings = {
 		description: 'Software engineer from São Paulo, now at Brown. How I got here, and what I’m working on.',
 		heading: 'About me',
 		how: 'How I got here',
-		now: 'What I’m doing now',
 		tools: 'Tools',
 		certifications: 'Certifications',
 		elsewhere: 'Elsewhere',
@@ -251,7 +249,6 @@ const ptBR: Strings = {
 		description: 'Engenheiro de software de São Paulo, hoje na Brown. Como cheguei até aqui e no que estou trabalhando.',
 		heading: 'Sobre mim',
 		how: 'Como cheguei até aqui',
-		now: 'O que estou fazendo agora',
 		tools: 'Ferramentas',
 		certifications: 'Certificações',
 		elsewhere: 'Fora do trabalho',
@@ -355,7 +352,6 @@ const esES: Strings = {
 		description: 'Ingeniero de software de São Paulo, ahora en Brown. Cómo llegué hasta aquí y en qué estoy trabajando.',
 		heading: 'Sobre mí',
 		how: 'Cómo llegué hasta aquí',
-		now: 'Qué hago ahora',
 		tools: 'Herramientas',
 		certifications: 'Certificaciones',
 		elsewhere: 'Fuera del trabajo',
@@ -459,7 +455,6 @@ const sv: Strings = {
 		description: 'Mjukvaruingenjör från São Paulo, nu på Brown. Hur jag kom hit och vad jag arbetar med.',
 		heading: 'Om mig',
 		how: 'Hur jag kom hit',
-		now: 'Vad jag gör nu',
 		tools: 'Verktyg',
 		certifications: 'Certifieringar',
 		elsewhere: 'Utanför jobbet',

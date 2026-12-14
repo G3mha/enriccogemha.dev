@@ -36,7 +36,7 @@ const pageLogos = data.logos.flatMap((l) => (l in largeLogos ? [largeLogos[l as 
 ---
 
 <BaseLayout title={`${data.title}${t.titleSuffix}`} description={data.summary}>
-	<div class="wrapper wrapper-narrow stack gap-10" data-project={project.id}>
+	<div class="wrapper stack gap-10" data-project={project.id}>
 		<p class="back"><a href={localePath(locale, '/')}>{t.back}</a></p>
 
 		<header class="stack gap-4">
@@ -133,7 +133,6 @@ const pageLogos = data.logos.flatMap((l) => (l in largeLogos ? [largeLogos[l as 
 	.summary {
 		font-size: var(--text-lg);
 		color: var(--ink);
-		max-width: var(--measure);
 	}
 
 	.meta {

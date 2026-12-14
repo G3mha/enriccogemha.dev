@@ -70,8 +70,8 @@ const t = ui[localeOf(Astro.url.pathname)].about;
 	   full width below it. That only works in plain block flow, since a flex
 	   or grid box beside a float stays narrow for its whole height, so the
 	   page and its sections drop the stack layout here and space their parts
-	   with margins. The text loses its usual line-length cap for the same
-	   reason: it's what would stop the lines below the portrait from
+	   with margins. The opening sentence loses its line-length cap for the
+	   same reason: it's what would stop its lines below the portrait from
 	   widening. */
 	@media (min-width: 48em) {
 		.about {
@@ -98,8 +98,7 @@ const t = ui[localeOf(Astro.url.pathname)].about;
 			margin-top: 0.75rem;
 		}
 
-		.lede,
-		.about .prose {
+		.lede {
 			max-width: none;
 		}
 	}

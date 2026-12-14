@@ -1,6 +1,7 @@
 ---
 title: AWS DeepRacer
 summary: Um modelo de aprendizado por reforço para corrida autônoma que ficou em 37º entre cerca de 3.940 competidores na classificatória aberta da AWS de outubro de 2022.
+period: 2º semestre de 2022
 role: Líder da equipe de DeepRacer do Insper Dynamics.
 links:
   - Classificação final (arquivo da comunidade com o placar da AWS)

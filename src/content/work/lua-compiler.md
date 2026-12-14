@@ -1,7 +1,7 @@
 ---
 title: Lua compiler, written in Swift
 summary: Tokeniser, recursive-descent parser, symbol table and code generator, producing x86 assembly.
-period: "2024"
+period: Fall 2024
 role: Sole author.
 featured: false
 logos: [lua, swift]

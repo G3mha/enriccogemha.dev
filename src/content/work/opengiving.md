@@ -5,7 +5,7 @@ status: live
 period: May 2025 – Jun 2026
 featured: true
 icon: /assets/app-icon-opengiving.jpg
-order: 1
+order: 2
 stack:
   - FastAPI
   - PostgreSQL

@@ -148,7 +148,7 @@ const en: Strings = {
 		how: 'How I got here',
 		tools: 'Tools',
 		certifications: 'Certifications',
-		elsewhere: 'Elsewhere',
+		elsewhere: 'Else',
 		portraitAlt: 'Enricco Gemha, in a navy suit, photographed outdoors in front of evergreen trees.',
 	},
 	privacy: {
@@ -251,7 +251,7 @@ const ptBR: Strings = {
 		how: 'Como cheguei até aqui',
 		tools: 'Ferramentas',
 		certifications: 'Certificações',
-		elsewhere: 'Fora do trabalho',
+		elsewhere: 'Outros',
 		portraitAlt: 'Enricco Gemha, de terno azul-marinho, fotografado ao ar livre em frente a pinheiros.',
 	},
 	privacy: {
@@ -354,7 +354,7 @@ const esES: Strings = {
 		how: 'Cómo llegué hasta aquí',
 		tools: 'Herramientas',
 		certifications: 'Certificaciones',
-		elsewhere: 'Fuera del trabajo',
+		elsewhere: 'Otros',
 		portraitAlt: 'Enricco Gemha, con traje azul marino, fotografiado al aire libre delante de unos abetos.',
 	},
 	privacy: {
@@ -457,7 +457,7 @@ const sv: Strings = {
 		how: 'Hur jag kom hit',
 		tools: 'Verktyg',
 		certifications: 'Certifieringar',
-		elsewhere: 'Utanför jobbet',
+		elsewhere: 'Övrigt',
 		portraitAlt: 'Enricco Gemha, i marinblå kostym, fotograferad utomhus framför granar.',
 	},
 	privacy: {

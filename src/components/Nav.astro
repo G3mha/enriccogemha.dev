@@ -60,8 +60,8 @@ const isCurrent = (page: string) =>
 		padding-block: 1rem;
 	}
 
-	/* The name is a drawing of Fraunces italic (see NameWordmark). The drawing
-	   is about three quarters of an em tall, so at 1.2rem it reads as 26px
+	/* The name is a drawing of Ysabeau Bold (see NameWordmark). The drawing is
+	   about three quarters of an em tall, so at 1.25rem it reads as 26.5px
 	   text beside the 16px links. */
 	.wordmark {
 		display: flex;
@@ -74,7 +74,7 @@ const isCurrent = (page: string) =>
 
 	.wordmark :global(.name-wordmark) {
 		display: block;
-		height: 1.2rem;
+		height: 1.25rem;
 		width: auto;
 	}
 
@@ -181,12 +181,12 @@ const isCurrent = (page: string) =>
 		border-bottom-color: var(--accent);
 	}
 
-	/* Below 747px the avatar, name, four links and the two controls no longer
+	/* Below 753px the avatar, name, four links and the two controls no longer
 	   fit on one line in Spanish, the longest language (English fits from
-	   690px), and letting the links wrap split them unevenly (3 + 1 on a 402px
+	   696px), and letting the links wrap split them unevenly (3 + 1 on a 402px
 	   iPhone). So the nav becomes two rows on purpose: the name and the
 	   controls on top, and the links on a full-width row under them. */
-	@media (max-width: 46.625em) {
+	@media (max-width: 47em) {
 		nav {
 			flex-wrap: wrap;
 			row-gap: 0.5rem;
@@ -203,9 +203,9 @@ const isCurrent = (page: string) =>
 		}
 	}
 
-	/* Below 366px the avatar pushes the controls off the top row, so it goes.
+	/* Below 372px the avatar pushes the controls off the top row, so it goes.
 	   The favicon still shows the same face in the tab. */
-	@media (max-width: 22.8125em) {
+	@media (max-width: 23.1875em) {
 		/* Specific enough to beat the dark theme's .on-dark { display: block }. */
 		nav .wordmark .avatar {
 			display: none;

@@ -21,15 +21,14 @@ export interface Card {
 
 // Each card shows the owner's logo, unchanged: the file its own site serves
 // (Stanford's identity site, Olin's site header, Babson's brand guidelines,
-// Harvard's and Brown's site icons, magic.wizards.com's header, Nintendo
-// Japan's GBA page, and NFX's header logo from nfx.com/images/dark, drawn in
+// Harvard's and Brown's site icons, Nintendo Japan's GBA page, and NFX's header logo from nfx.com/images/dark, drawn in
 // pale blue for that site's dark navy). Insper's is the red wordmark as
 // seeklogo.com publishes it, in #c5242d; insper.edu.br's own header uses a
 // black version, and its pages don't show that exact red. Babson's sample is
 // framed to its drawing, and Olin's inline SVG got a viewBox spelled for use
 // as a file. The logos are their owners' trademarks. Each sits on a chip that
-// suits it in both themes: white for most, and near-black for Magic and NFX,
-// whose logos are drawn for dark backgrounds.
+// suits it in both themes: white for most, and near-black for NFX, whose
+// logo is drawn for dark backgrounds.
 //
 // Preview cards for the schools the text links to. Each line says what the
 // school is known for, from its own pages: Insper's teaching-method and
@@ -124,30 +123,12 @@ const schools: Card[] = [
 	},
 ];
 
-// And for the games in Elsewhere. Magic: Hasbro calls it the world's first
-// trading card game (investor.hasbro.com/magic-gathering), Guinness World
-// Records its "first modern trading card game", and the Strong National
-// Museum of Play lists it as inducted into the National Toy Hall of Fame in
-// 2019 (museumofplay.org). The GBA:
+// And for the game in Else. The GBA:
 // Nintendo's sales totals for the whole Game Boy Advance family
 // (nintendo.co.jp/ir/en/finance/hard_soft, final since it's discontinued) and
 // its Japanese product page, which says it plays Game Boy and Game Boy Color
-// software. Makers and years are from magic.wizards.com's footer and
-// Nintendo's corporate history.
+// software. The maker and year are from Nintendo's corporate history.
 const games: Card[] = [
-	{
-		id: 'magic',
-		logo: { src: '/assets/game-magic.png', width: 257, height: 86, chip: 'dark' },
-		name: 'Magic: The Gathering',
-		place: { en: 'Wizards of the Coast', 'pt-BR': 'Wizards of the Coast', 'es-ES': 'Wizards of the Coast', sv: 'Wizards of the Coast' },
-		year: { en: 'First released 1993', 'pt-BR': 'Lançado em 1993', 'es-ES': 'Lanzado en 1993', sv: 'Släppt 1993' },
-		about: {
-			en: 'It started the trading card game genre, where you build a deck from cards you collect and trade. It joined the National Toy Hall of Fame in 2019.',
-			'pt-BR': 'Deu origem ao gênero dos jogos de cartas colecionáveis, em que você monta um baralho com cartas que coleciona e troca. Entrou para o National Toy Hall of Fame em 2019.',
-			'es-ES': 'Dio origen al género de los juegos de cartas coleccionables, en el que montas un mazo con cartas que coleccionas e intercambias. Entró en el National Toy Hall of Fame en 2019.',
-			sv: 'Det startade genren samlarkortspel, där du bygger en kortlek av kort du samlar och byter. Det togs in i National Toy Hall of Fame 2019.',
-		},
-	},
 	{
 		id: 'gba',
 		logo: { src: '/assets/game-gba.gif', width: 250, height: 44, chip: 'light' },

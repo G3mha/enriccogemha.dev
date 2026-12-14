@@ -35,7 +35,7 @@ const pdf = work.find((p) => p.id === 'pinpag-capstone')?.data.links.find((l) =>
 if (!pdf) throw new Error('Moons: the capstone page has no PDF link for the Redacted Moon');
 const schools = Object.keys(cards).filter((k) => k.startsWith('school-')).map((k) => k.slice('school-'.length));
 const games = Object.keys(cards).filter((k) => k.startsWith('game-')).map((k) => k.slice('game-'.length));
-if (games.length !== 2) throw new Error('Moons: the Game Night hint says "both games"; update it for a different count');
+if (games.length !== 1) throw new Error('Moons: the Game Night hint says "the game"; update it for a different count');
 
 const moons = [
 	{ id: 'night-owl', name: t.names['night-owl'], hint: t.hints.nightOwl },

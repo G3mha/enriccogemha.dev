@@ -395,9 +395,10 @@ pre {
 	color: var(--ink-tertiary);
 }
 
-/* Prose blocks inside project pages. */
+/* Long text: the project write-ups, About and Privacy. It runs the page's
+   full width, like everything else, and the 62rem wrapper keeps its lines
+   to about 88 characters. */
 .prose {
-	max-width: var(--measure);
 	font-size: var(--text-md);
 }
 

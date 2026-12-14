@@ -1,7 +1,6 @@
 ---
 title: Flags
 summary: Um app para iOS e watchOS que coloca a bandeira de um país no mostrador do relógio, na tela de bloqueio ou num widget da tela inicial.
-role: Autor único, 4 dias de desenvolvimento.
 links:
   - App Store
   - Código-fonte

@@ -1,7 +1,6 @@
 ---
 title: Trophy Rooms
 summary: Uma única plataforma para acompanhar todas as conquistas que você desbloqueou, e uma única casa para catalogar sua coleção inteira de videogames.
-role: Autor único da API, do app web e do app iOS.
 links:
   - trophyrooms.org
   - App Store

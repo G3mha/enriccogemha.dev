@@ -1,7 +1,6 @@
 ---
 title: PacBag
 summary: Una app de iOS que registra lo que llevas en cada maleta y compara el peso con el límite de la aerolínea antes de salir de casa.
-role: Autor único.
 links:
   - App Store
   - pacbag.app

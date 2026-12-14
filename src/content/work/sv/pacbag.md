@@ -1,7 +1,6 @@
 ---
 title: PacBag
 summary: En iOS-app som håller koll på vad som ligger i varje väska och väger det mot flygbolagets gräns innan du går hemifrån.
-role: Ensam upphovsman.
 links:
   - App Store
   - pacbag.app

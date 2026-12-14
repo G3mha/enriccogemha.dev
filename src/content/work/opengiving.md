@@ -4,6 +4,7 @@ summary: A marketplace where sellers route part of each sale to a fundraising ca
 status: live
 period: May 2025 – Jun 2026
 featured: true
+job: true
 icon: /assets/app-icon-opengiving.jpg
 order: 2
 stack:

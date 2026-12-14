@@ -24,6 +24,8 @@ const locale = localeOf(Astro.url.pathname);
 const t = ui[locale];
 const projects = await getWork(locale);
 const featured = projects.filter((p) => p.data.featured);
+const jobs = featured.filter((p) => p.data.job);
+const sideProjects = featured.filter((p) => !p.data.job);
 
 // Logos drawn before a name in the Earlier list. Each sits inside the row's
 // link, so it drops its own link and alt text.
@@ -59,7 +61,12 @@ const work = (id: string) => localePath(locale, `/work/${id}/`);
 
 		<section class="stack" aria-labelledby="work-heading">
 			<h2 class="section-label" id="work-heading">{t.home.work}</h2>
-			{featured.map((project) => <ProjectEntry project={project} />)}
+			{jobs.map((project) => <ProjectEntry project={project} />)}
+		</section>
+
+		<section class="stack" aria-labelledby="projects-heading">
+			<h2 class="section-label" id="projects-heading">{t.home.projects}</h2>
+			{sideProjects.map((project) => <ProjectEntry project={project} />)}
 		</section>
 
 		<section class="stack gap-4" aria-labelledby="more-heading">

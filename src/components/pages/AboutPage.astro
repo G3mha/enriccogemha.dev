@@ -14,14 +14,12 @@ const t = ui[localeOf(Astro.url.pathname)].about;
 ---
 
 <BaseLayout title={t.title} description={t.description}>
-	<div class="wrapper stack gap-12">
-		<header class="intro">
-			<div class="stack gap-4">
-				<h1>{t.heading}</h1>
-				<p class="lede"><slot name="lede" /></p>
-			</div>
-			<img src="/assets/portrait.jpg" alt={t.portraitAlt} width="867" height="1200" decoding="async" />
+	<div class="wrapper stack gap-12 about">
+		<header class="stack gap-4">
+			<h1>{t.heading}</h1>
+			<p class="lede"><slot name="lede" /></p>
 		</header>
+		<img class="portrait" src="/assets/portrait.jpg" alt={t.portraitAlt} width="867" height="1200" decoding="async" />
 
 		<section class="stack gap-3" aria-labelledby="how">
 			<h2 class="section-label" id="how">{t.how}</h2>
@@ -53,37 +51,41 @@ const t = ui[localeOf(Astro.url.pathname)].about;
 </BaseLayout>
 
 <style>
-	.intro {
-		display: flex;
-		flex-direction: column;
-		gap: 2rem;
-	}
-
 	.lede {
 		font-size: var(--text-lg);
 		color: var(--ink);
 		max-width: var(--measure);
 	}
 
-	.intro img {
+	/* On phones the portrait follows the opening sentence. */
+	.portrait {
 		width: 100%;
 		max-width: 15rem;
 		border: 1px solid var(--rule);
 	}
 
-	@media (min-width: 42em) {
-		.intro {
-			flex-direction: row;
-			align-items: flex-start;
-			justify-content: space-between;
-			gap: 3rem;
+	/* From the homepage's breakpoint up, About is laid out like the homepage:
+	   one text column, with the portrait in a column on its right beside the
+	   opening and the first section. In the header beside a two-line opening,
+	   the portrait left a tall gap before the first section. */
+	@media (min-width: 48em) {
+		.about {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 13rem;
+			column-gap: 3.5rem;
+			align-items: start;
+		}
+
+		.about > * {
+			grid-column: 1;
 		}
 
 		/* The portrait stays deliberately small. It is here so a recruiter can put a
 		   face to the name, not so it competes with the first paragraph. */
-		.intro img {
-			flex: none;
-			width: 13rem;
+		.about > .portrait {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			max-width: none;
 		}
 	}
 </style>

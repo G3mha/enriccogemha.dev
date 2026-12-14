@@ -143,9 +143,9 @@ const en: Strings = {
 		photoAlt: 'Enricco Gemha, in an OpenGiving T-shirt and a Behring Founders lanyard, demoing OpenGiving on his phone.',
 	},
 	about: {
-		title: 'About | Enricco Gemha',
+		title: 'About me | Enricco Gemha',
 		description: 'Software engineer from São Paulo, now at Brown. How I got here, and what I’m working on.',
-		heading: 'About',
+		heading: 'About me',
 		how: 'How I got here',
 		now: 'What I’m doing now',
 		tools: 'Tools',
@@ -247,9 +247,9 @@ const ptBR: Strings = {
 		photoAlt: 'Enricco Gemha, de camiseta da OpenGiving e cordão da Behring Founders, demonstrando a OpenGiving no celular.',
 	},
 	about: {
-		title: 'Sobre | Enricco Gemha',
+		title: 'Sobre mim | Enricco Gemha',
 		description: 'Engenheiro de software de São Paulo, hoje na Brown. Como cheguei até aqui e no que estou trabalhando.',
-		heading: 'Sobre',
+		heading: 'Sobre mim',
 		how: 'Como cheguei até aqui',
 		now: 'O que estou fazendo agora',
 		tools: 'Ferramentas',

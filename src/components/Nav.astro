@@ -35,10 +35,10 @@ const isCurrent = (page: string) =>
 				))
 			}
 			<li>
-				<a class="external" href="https://github.com/G3mha" aria-label="GitHub" rel="me noopener"><BrandIcon name="github" /><span class="label">GitHub</span></a>
+				<a class="external" href="https://github.com/G3mha" aria-label="GitHub" rel="me noopener"><BrandIcon name="github" /></a>
 			</li>
 			<li>
-				<a class="external" href="https://www.linkedin.com/in/enriccogemha" aria-label="LinkedIn" rel="me noopener"><BrandIcon name="linkedin" /><span class="label">LinkedIn</span></a>
+				<a class="external" href="https://www.linkedin.com/in/enriccogemha" aria-label="LinkedIn" rel="me noopener"><BrandIcon name="linkedin" /></a>
 			</li>
 		</ul>
 
@@ -118,6 +118,17 @@ const isCurrent = (page: string) =>
 		border-bottom: 1px solid transparent;
 	}
 
+	/* GitHub and LinkedIn show only their marks (see BrandIcon). Each link's
+	   aria-label names the site, and the padding keeps each tap target at
+	   least 24px square. */
+	.external {
+		padding: 0.25rem;
+	}
+
+	.external :global(.brand-icon) {
+		height: 1.15em;
+	}
+
 	.links a:hover {
 		color: var(--accent);
 	}
@@ -157,50 +168,6 @@ const isCurrent = (page: string) =>
 		/* Specific enough to beat the dark theme's .on-dark { display: block }. */
 		nav .wordmark :global(.avatar) {
 			display: none;
-		}
-	}
-
-	/* On the narrowest phones even that row is too long with labels, so
-	   GitHub and LinkedIn show only their marks. The link keeps its name
-	   through aria-label, and the padding keeps each tap target at least
-	   24px square. In the other languages the two labels are longer than
-	   "Work" and "About" ("Projetos", "Proyectos", "Projekt", "Om mig"), so
-	   the same happens up to a 390px phone. */
-	@media (max-width: 23em) {
-		.external .label {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip: rect(0, 0, 0, 0);
-			white-space: nowrap;
-		}
-
-		.external {
-			padding: 0.25rem;
-		}
-
-		.external :global(.brand-icon) {
-			height: 1.15em;
-		}
-	}
-
-	@media (max-width: 26em) {
-		:global(html:not([lang='en'])) .external .label {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip: rect(0, 0, 0, 0);
-			white-space: nowrap;
-		}
-
-		:global(html:not([lang='en'])) .external {
-			padding: 0.25rem;
-		}
-
-		:global(html:not([lang='en'])) .external :global(.brand-icon) {
-			height: 1.15em;
 		}
 	}
 </style>

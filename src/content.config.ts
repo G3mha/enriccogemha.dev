@@ -10,8 +10,6 @@ export const collections = {
 			title: z.string(),
 			/** One plain sentence. No adjectives that a reader cannot check. */
 			summary: z.string(),
-			/** Drives the status dot. `unreleased` means built but not published anywhere. */
-			status: z.enum(['live', 'paused', 'unreleased', 'archived']),
 			/** Human-readable, e.g. "2025 – present" or "2024". */
 			period: z.string(),
 			/** What he personally did, in plain words. Left out where the summary and
@@ -43,7 +41,7 @@ export const collections = {
 	/**
 	 * The write-ups in the other languages, one collection per language and
 	 * one file per project, named like the English file. Only the words are
-	 * here; the status, stack, links' addresses, logos and order come from the
+	 * here; the stack, links' addresses, logos and order come from the
 	 * English entry, so they can't drift apart. src/data/work.ts pairs them,
 	 * and the build fails on a project missing a translation.
 	 */

@@ -1,7 +1,6 @@
 ---
 title: AWS DeepRacer
 summary: A reinforcement learning model for autonomous racing that placed 37th of about 3,940 racers in AWS’s October 2022 Open qualifier.
-status: archived
 period: "2022"
 role: Leader of Insper Dynamics’ DeepRacer team.
 featured: false

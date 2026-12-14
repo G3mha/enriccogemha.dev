@@ -158,12 +158,6 @@ const work = (id: string) => localePath(locale, `/work/${id}/`);
 		margin-bottom: 0.4rem;
 	}
 
-	/* The paragraphs come through the slot, so their classes are global here. */
-	.intro-text :global(.contact) {
-		font-size: var(--text-base);
-		margin-top: 0.4rem;
-	}
-
 	/* On narrow screens the photo sits above the greeting at avatar size,
 	   so the first thing on the page is still a face and a name. */
 	.intro img {

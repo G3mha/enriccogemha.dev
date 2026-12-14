@@ -170,11 +170,12 @@ const isCurrent = (page: string) =>
 		border-bottom-color: var(--accent);
 	}
 
-	/* Below 39em the name, four links and the two controls no longer fit on
-	   one line, and letting the links wrap split them unevenly (3 + 1 on a
-	   402px iPhone). So the nav becomes two rows on purpose: the name and the
+	/* Below 711px the name, four links and the two controls no longer fit on
+	   one line in Spanish, the longest language (English fits from 654px),
+	   and letting the links wrap split them unevenly (3 + 1 on a 402px
+	   iPhone). So the nav becomes two rows on purpose: the name and the
 	   controls on top, and the links on a full-width row under them. */
-	@media (max-width: 39em) {
+	@media (max-width: 44.375em) {
 		nav {
 			flex-wrap: wrap;
 			row-gap: 0.5rem;

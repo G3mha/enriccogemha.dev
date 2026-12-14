@@ -12,8 +12,6 @@ stack:
   - SwiftUI
   - WidgetKit
   - watchOS
-  - Fastlane
-  - GitHub Actions
 links:
   - label: App Store
     href: https://apps.apple.com/us/app/flags-widgets-faces/id6816513180

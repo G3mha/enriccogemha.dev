@@ -310,10 +310,6 @@ pre {
 	padding-inline: 1.5rem;
 }
 
-.wrapper-narrow {
-	max-width: 46rem;
-}
-
 .stack {
 	display: flex;
 	flex-direction: column;

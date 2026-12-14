@@ -19,7 +19,7 @@ const titles = Object.fromEntries(locales.map((l) => [l, ui[l].notFound.title]))
 ---
 
 <BaseLayout title={ui.en.notFound.title} description={ui.en.notFound.description}>
-	<div class="wrapper wrapper-narrow stack gap-10" data-moon-lost data-titles={JSON.stringify(titles)}>
+	<div class="wrapper stack gap-10" data-moon-lost data-titles={JSON.stringify(titles)}>
 		{
 			locales.map((l) => (
 				<section class="stack gap-4" lang={l} data-lang={l}>

@@ -2,27 +2,32 @@
 /**
  * A school's name in running text with its crest before it, both inside one
  * link to the school that opens its card on hover or focus (see
- * ProjectPreviews). The crests are the card images (school-*.png) cropped to
- * the shield, and Brown's white background is made transparent so it doesn't
- * show as a box on dark paper.
+ * ProjectPreviews). The crests are the card images (school-*) cropped to the
+ * mark: Brown's and Harvard's shields, Stanford's block S, Olin's oval without
+ * its wordmark, and Babson's globe without its wordmark or white backdrop.
+ * Brown's white background is made transparent too, so no crest shows as a box
+ * on dark paper.
  *
  * The crest is decorative, since the name is written next to it. The link
  * doesn't wrap, so the crest never ends a line without its name. A margin
  * rather than a space sits between them, so the underline starts at the name.
  */
 interface Props {
-	school: 'brown' | 'harvard';
+	school: 'brown' | 'harvard' | 'stanford' | 'olin' | 'babson';
 	/** Name shown after the crest, such as "Harvard University". Defaults to the short name. */
 	name?: string;
 }
 
 const schools = {
-	brown: { name: 'Brown', href: 'https://www.brown.edu/', width: 121, height: 129 },
-	harvard: { name: 'Harvard', href: 'https://www.harvard.edu/', width: 130, height: 154 },
+	brown: { name: 'Brown', href: 'https://www.brown.edu/', src: '/assets/crest-brown.png', width: 121, height: 129 },
+	harvard: { name: 'Harvard', href: 'https://www.harvard.edu/', src: '/assets/crest-harvard.png', width: 130, height: 154 },
+	stanford: { name: 'Stanford', href: 'https://www.stanford.edu/', src: '/assets/crest-stanford.png', width: 74, height: 109 },
+	olin: { name: 'Olin', href: 'https://www.olin.edu/', src: '/assets/crest-olin.svg', width: 125, height: 62 },
+	babson: { name: 'Babson', href: 'https://www.babson.edu/', src: '/assets/crest-babson.svg', width: 82, height: 79 },
 };
 
 const { school, name = schools[school].name } = Astro.props;
-const { href, width, height } = schools[school];
+const { href, src, width, height } = schools[school];
 ---
 
 <style>
@@ -39,4 +44,4 @@ const { href, width, height } = schools[school];
 	}
 </style>
 
-<a class="school" href={href} rel="noopener" data-preview={`school-${school}`}><img class="crest" src={`/assets/crest-${school}.png`} alt="" width={width} height={height} decoding="async" />{name}</a>
+<a class="school" href={href} rel="noopener" data-preview={`school-${school}`}><img class="crest" src={src} alt="" width={width} height={height} decoding="async" />{name}</a>

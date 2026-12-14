@@ -15,11 +15,11 @@ const t = ui[localeOf(Astro.url.pathname)].about;
 
 <BaseLayout title={t.title} description={t.description}>
 	<div class="wrapper stack gap-12 about">
+		<img class="portrait" src="/assets/portrait.jpg" alt={t.portraitAlt} width="867" height="1200" decoding="async" />
 		<header class="stack gap-4">
 			<h1>{t.heading}</h1>
 			<p class="lede"><slot name="lede" /></p>
 		</header>
-		<img class="portrait" src="/assets/portrait.jpg" alt={t.portraitAlt} width="867" height="1200" decoding="async" />
 
 		<section class="stack gap-3" aria-labelledby="how">
 			<h2 class="section-label" id="how">{t.how}</h2>
@@ -52,34 +52,54 @@ const t = ui[localeOf(Astro.url.pathname)].about;
 		max-width: var(--measure);
 	}
 
-	/* On phones the portrait follows the opening sentence. */
+	/* On phones the portrait follows the opening sentence. It comes first in
+	   the markup so it can float on wider screens, so the header moves ahead
+	   of it here. */
 	.portrait {
 		width: 100%;
 		max-width: 15rem;
 		border: 1px solid var(--rule);
 	}
 
-	/* From the homepage's breakpoint up, About is laid out like the homepage:
-	   one text column, with the portrait in a column on its right beside the
-	   opening and the first section. In the header beside a two-line opening,
-	   the portrait left a tall gap before the first section. */
+	.about > header {
+		order: -1;
+	}
+
+	/* From the homepage's breakpoint up, the portrait floats at the top right
+	   and the text wraps around it: beside it while it lasts, then across the
+	   full width below it. That only works in plain block flow, since a flex
+	   or grid box beside a float stays narrow for its whole height, so the
+	   page and its sections drop the stack layout here and space their parts
+	   with margins. The text loses its usual line-length cap for the same
+	   reason: it's what would stop the lines below the portrait from
+	   widening. */
 	@media (min-width: 48em) {
 		.about {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) 13rem;
-			column-gap: 3.5rem;
-			align-items: start;
-		}
-
-		.about > * {
-			grid-column: 1;
+			display: flow-root;
 		}
 
 		/* The portrait stays deliberately small. It is here so a recruiter can put a
 		   face to the name, not so it competes with the first paragraph. */
 		.about > .portrait {
-			grid-column: 2;
-			grid-row: 1 / span 2;
+			float: right;
+			width: 13rem;
+			max-width: none;
+			margin: 0 0 1rem 3.5rem;
+		}
+
+		.about > section {
+			display: block;
+			margin-top: 3rem;
+		}
+
+		/* Global past the section, so it also spaces the Certifications list,
+		   which comes from another component. */
+		.about > section > :global(* + *) {
+			margin-top: 0.75rem;
+		}
+
+		.lede,
+		.about .prose {
 			max-width: none;
 		}
 	}

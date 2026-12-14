@@ -20,7 +20,7 @@ const isCurrent = (page: string) =>
 
 <header>
 	<nav class="wrapper" aria-label="Main">
-		<a class="wordmark" href={localePath(locale, '/')}><NameWordmark /></a>
+		<a class="wordmark" href={localePath(locale, '/')}><img class="avatar on-light" src="/assets/avatar.png" alt="" width="80" height="96" /><img class="avatar on-dark" src="/assets/avatar-dark.png" alt="" width="80" height="96" /><NameWordmark /></a>
 
 		<ul class="links">
 			{
@@ -64,7 +64,9 @@ const isCurrent = (page: string) =>
 	   is about three quarters of an em tall, so at 1.2rem it reads as 26px
 	   text beside the 16px links. */
 	.wordmark {
-		display: block;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
 		flex: none;
 		color: var(--ink);
 		text-decoration: none;
@@ -78,6 +80,15 @@ const isCurrent = (page: string) =>
 
 	.wordmark:hover {
 		color: var(--accent);
+	}
+
+	/* The drawing of Enricco from the favicon, cut out along his outline so it
+	   sits straight on the paper. The dark theme's copy has a thin light rim,
+	   so the black hair doesn't vanish into the dark paper. Decorative, since
+	   the name beside it already names the link. */
+	.avatar {
+		height: 2rem;
+		width: auto;
 	}
 
 	/* The language menu and the theme toggle, one row at the end of the nav. */
@@ -170,11 +181,12 @@ const isCurrent = (page: string) =>
 		border-bottom-color: var(--accent);
 	}
 
-	/* Below 39em the name, four links and the two controls no longer fit on
-	   one line, and letting the links wrap split them unevenly (3 + 1 on a
-	   402px iPhone). So the nav becomes two rows on purpose: the name and the
+	/* Below 747px the avatar, name, four links and the two controls no longer
+	   fit on one line in Spanish, the longest language (English fits from
+	   690px), and letting the links wrap split them unevenly (3 + 1 on a 402px
+	   iPhone). So the nav becomes two rows on purpose: the name and the
 	   controls on top, and the links on a full-width row under them. */
-	@media (max-width: 39em) {
+	@media (max-width: 46.625em) {
 		nav {
 			flex-wrap: wrap;
 			row-gap: 0.5rem;
@@ -188,6 +200,15 @@ const isCurrent = (page: string) =>
 			order: 1;
 			flex-basis: 100%;
 			margin-left: 0;
+		}
+	}
+
+	/* Below 366px the avatar pushes the controls off the top row, so it goes.
+	   The favicon still shows the same face in the tab. */
+	@media (max-width: 22.8125em) {
+		/* Specific enough to beat the dark theme's .on-dark { display: block }. */
+		nav .wordmark .avatar {
+			display: none;
 		}
 	}
 

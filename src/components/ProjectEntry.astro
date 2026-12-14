@@ -122,15 +122,16 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 		gap: 0.5rem 1rem;
 	}
 
-	/* The 31% radius hides the white corners baked into OpenGiving's
-	   artwork and gives every icon the same shape. */
+	/* App icons are square artwork, rounded here to the iOS icon's shape: a
+	   radius of 22.37% of the side. The same radius is used wherever an icon
+	   appears, so they all match. */
 	.entry-icon {
 		grid-area: icon;
 		align-self: center;
 		width: 2.75rem;
 		height: 2.75rem;
 		border: 1px solid var(--rule);
-		border-radius: 31%;
+		border-radius: 22.37%;
 	}
 
 	h3 {

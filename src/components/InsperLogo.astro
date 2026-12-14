@@ -1,0 +1,32 @@
+---
+/**
+ * Insper's wordmark in its own red, the same file the school's card uses
+ * (school-insper.svg). The red reads on both papers, so there's one version.
+ *
+ * Measured from the artwork: the capital I is 74.8% of the mark's height and
+ * its foot is the baseline, with the p's descender below it. At 0.967em the I
+ * matches the body text's cap height (0.723em), and the wordmark sits on the
+ * text's baseline.
+ *
+ * preview names the card the link opens on hover or focus (see
+ * ProjectPreviews). Link styles come from .inline-mark in global.css.
+ */
+interface Props {
+	href?: string;
+	preview?: string;
+}
+
+const { href = 'https://www.insper.edu.br/', preview = 'school-insper' } = Astro.props;
+const rel = href.startsWith('http') ? 'noopener' : undefined;
+---
+
+<style>
+	.insper {
+		display: inline-block;
+		height: 0.967em;
+		width: auto;
+		vertical-align: -0.244em;
+	}
+</style>
+
+<a class="inline-mark" href={href} rel={rel} data-preview={preview}><img class="insper" src="/assets/school-insper.svg" alt="Insper" width="2843" height="1000" decoding="async" /></a>

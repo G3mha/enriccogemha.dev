@@ -23,12 +23,7 @@ const t = ui[localeOf(Astro.url.pathname)].about;
 
 		<section class="stack gap-3" aria-labelledby="how">
 			<h2 class="section-label" id="how">{t.how}</h2>
-			<div class="prose"><slot name="how" /></div>
-		</section>
-
-		<section class="stack gap-3" aria-labelledby="now">
-			<h2 class="section-label" id="now">{t.now}</h2>
-			<div class="prose"><slot name="now" /></div>
+			<div class="prose"><slot name="how" /><slot name="now" /></div>
 		</section>
 
 		<section class="stack gap-3" aria-labelledby="tools">

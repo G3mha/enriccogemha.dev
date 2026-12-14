@@ -2,6 +2,7 @@
 /** O texto da página Sobre, em português. O layout e os títulos são AboutPage. */
 import AboutPage from '../../components/pages/AboutPage.astro';
 import Flag from '../../components/Flag.astro';
+import SchoolCrest from '../../components/SchoolCrest.astro';
 import DaeroLogo from '../../components/DaeroLogo.astro';
 ---
 
@@ -52,12 +53,12 @@ import DaeroLogo from '../../components/DaeroLogo.astro';
 	<Fragment slot="now">
 		<p>
 			Estou fazendo mestrado em Gestão da Inovação e Empreendedorismo na
-			<a href="https://www.brown.edu/" rel="noopener" data-preview="school-brown">Brown</a>, e
+			<SchoolCrest school="brown" />, e
 			termino em maio de 2027.
 		</p>
 		<p>
 			Mas continuo construindo minhas habilidades técnicas. Neste semestre, estou cursando Systems Security
-			na <a href="https://www.harvard.edu/" rel="noopener" data-preview="school-harvard">Harvard University</a> (a Brown oferece matrícula cruzada), e estou
+			na <SchoolCrest school="harvard" name="Harvard University" /> (a Brown oferece matrícula cruzada), e estou
 			estudando para a certificação CompTIA Security+.
 		</p>
 	</Fragment>

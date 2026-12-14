@@ -12,6 +12,8 @@
  */
 interface Props {
 	school: 'brown' | 'harvard';
+	/** Name shown after the crest, such as "Harvard University". Defaults to the short name. */
+	name?: string;
 }
 
 const schools = {
@@ -19,8 +21,8 @@ const schools = {
 	harvard: { name: 'Harvard', href: 'https://www.harvard.edu/', width: 130, height: 154 },
 };
 
-const { school } = Astro.props;
-const { name, href, width, height } = schools[school];
+const { school, name = schools[school].name } = Astro.props;
+const { href, width, height } = schools[school];
 ---
 
 <style>

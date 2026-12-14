@@ -2,6 +2,7 @@
 /** Texten på sidan Om mig, på svenska. Layouten och rubrikerna är AboutPage. */
 import AboutPage from '../../components/pages/AboutPage.astro';
 import Flag from '../../components/Flag.astro';
+import SchoolCrest from '../../components/SchoolCrest.astro';
 import DaeroLogo from '../../components/DaeroLogo.astro';
 ---
 
@@ -52,12 +53,12 @@ import DaeroLogo from '../../components/DaeroLogo.astro';
 	<Fragment slot="now">
 		<p>
 			Jag läser en master i innovationsledning och entreprenörskap på
-			<a href="https://www.brown.edu/" rel="noopener" data-preview="school-brown">Brown</a>, och
+			<SchoolCrest school="brown" />, och
 			jag är klar i maj 2027.
 		</p>
 		<p>
 			Men jag bygger fortfarande på mina tekniska färdigheter. Den här terminen läser jag Systems Security
-			på <a href="https://www.harvard.edu/" rel="noopener" data-preview="school-harvard">Harvard University</a> (Brown erbjuder korsregistrering), och jag
+			på <SchoolCrest school="harvard" name="Harvard University" /> (Brown erbjuder korsregistrering), och jag
 			pluggar till certifieringen CompTIA Security+.
 		</p>
 	</Fragment>

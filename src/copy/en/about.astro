@@ -2,6 +2,7 @@
 /** The About page's text, in English. The layout and headings are AboutPage. */
 import AboutPage from '../../components/pages/AboutPage.astro';
 import Flag from '../../components/Flag.astro';
+import SchoolCrest from '../../components/SchoolCrest.astro';
 import DaeroLogo from '../../components/DaeroLogo.astro';
 ---
 
@@ -53,12 +54,12 @@ import DaeroLogo from '../../components/DaeroLogo.astro';
 	<Fragment slot="now">
 		<p>
 			I’m pursuing an M.Sc. in Innovation Management and Entrepreneurship at
-			<a href="https://www.brown.edu/" rel="noopener" data-preview="school-brown">Brown</a>, and
+			<SchoolCrest school="brown" />, and
 			I finish in May 2027.
 		</p>
 		<p>
 			But I’m still building my technical skills. This term I’m taking Systems Security
-			at <a href="https://www.harvard.edu/" rel="noopener" data-preview="school-harvard">Harvard University</a> (due to Brown offering cross-registration), and I’m
+			at <SchoolCrest school="harvard" name="Harvard University" /> (due to Brown offering cross-registration), and I’m
 			studying for the CompTIA Security+ certification.
 		</p>
 	</Fragment>

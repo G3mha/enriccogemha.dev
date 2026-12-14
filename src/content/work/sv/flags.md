@@ -1,7 +1,6 @@
 ---
 title: Flags
 summary: En app för iOS och watchOS som sätter en nationsflagga på urtavlan, låsskärmen eller en widget på hemskärmen.
-role: Ensam upphovsman, 4 dagars utveckling.
 links:
   - App Store
   - Källkod

@@ -21,12 +21,13 @@
  * Pass decorative when the country is already named in the text beside the
  * flag, so screen readers don't read the name twice.
  *
- * Sized to the height of lining figures, so a flag sits level with the year
- * beside it. The hairline outline keeps white stripes visible on light paper.
- *
- * Pass cover for a row of flags that should all be the same size, as in the
- * language menu: the caller sets the width and height, and the flag fills
- * that box, cropped a little at the sides where its own shape is wider.
+ * Every flag fills the same 3:2 box, so flags read as a set wherever they
+ * appear. A flag wider than 3:2 (the United States, Sweden) is trimmed at the
+ * fly end, so the US union and the Swedish cross stay where their laws put
+ * them; Brazil, a little narrower, loses a sliver at top and bottom. The box
+ * is as tall as lining figures, so a flag sits level with the year beside it,
+ * and callers like the language menu can resize it, keeping 3:2. The hairline
+ * outline keeps white stripes visible on light paper.
  */
 interface Props {
 	country: 'th' | 'fr' | 'br' | 'se' | 'es' | 'us';
@@ -34,20 +35,18 @@ interface Props {
 	label?: string;
 	/** Hide from screen readers; use when the text already names the country. */
 	decorative?: boolean;
-	/** Fill the box the caller sizes, cropping the sides, instead of keeping the flag's own shape. */
-	cover?: boolean;
 }
 
-const { country, label = '', decorative = false, cover = false } = Astro.props;
+const { country, label = '', decorative = false } = Astro.props;
 const a11y = decorative ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': label };
-const fit = cover ? { preserveAspectRatio: 'xMidYMid slice' } : {};
+const fit = { preserveAspectRatio: 'xMinYMid slice' };
 ---
 
 <style>
 	.flag {
 		display: inline-block;
+		width: 1.08em;
 		height: 0.72em;
-		width: auto;
 		vertical-align: 0;
 		outline: 1px solid var(--rule-strong);
 	}

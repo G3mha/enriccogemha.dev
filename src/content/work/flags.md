@@ -1,7 +1,6 @@
 ---
 title: Flags
 summary: An iOS and watchOS app that puts a country flag on your watch face, lock screen, or home widget.
-status: live
 period: "2026"
 featured: true
 icon: /assets/app-icon-flags.jpg

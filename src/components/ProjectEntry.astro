@@ -1,6 +1,5 @@
 ---
 import type { Work } from '../data/work';
-import Status from './Status.astro';
 import Tags from './Tags.astro';
 import MarkedText from './MarkedText.astro';
 import { localeOf, localePath } from '../i18n';
@@ -33,7 +32,6 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 	{data.icon && <img class="entry-icon" src={data.icon} alt="" width="44" height="44" loading="lazy" decoding="async" />}
 	<div class="head">
 		<h3><a href={localePath(locale, `/work/${id}/`)} data-preview={`${id}-opening`}>{data.title}</a></h3>
-		<Status status={data.status} />
 	</div>
 	<p class="period">{data.period}</p>
 

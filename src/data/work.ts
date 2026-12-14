@@ -2,7 +2,7 @@
  * The projects, in the page's language. English is the `work` collection as
  * it is. Every other language takes each English entry and lays its own
  * collection's words over it: title, summary, role, period, link labels,
- * image alt, and the write-up itself. Everything else (status, stack, links'
+ * image alt, and the write-up itself. Everything else (stack, links'
  * addresses, logos, icon, order) has one copy, in the English file.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';

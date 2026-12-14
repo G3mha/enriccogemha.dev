@@ -6,7 +6,6 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectEntry from '../ProjectEntry.astro';
-import Status from '../Status.astro';
 import RoboCupLogo from '../RoboCupLogo.astro';
 import BuildLine from '../BuildLine.astro';
 import PinPagLogo from '../PinPagLogo.astro';
@@ -77,10 +76,7 @@ const work = (id: string) => localePath(locale, `/work/${id}/`);
 						<li>
 							<a href={work(project.id)} data-preview={`${project.id}-opening`}>{project.data.icon && <><img class="compact-icon" src={project.data.icon} alt="" width="44" height="44" loading="lazy" decoding="async" />{' '}</>}{project.data.logos.map((l) => listLogos[l as keyof typeof listLogos]).filter(Boolean).map((Logo) => <><Logo linked={false} decorative />{' '}</>)}{project.data.logoOnly ? <span class="sr-only">{project.data.title}</span> : <span class="compact-name">{project.data.title}</span>}</a>
 							<span class="compact-summary">{project.data.summary}</span>
-							<span class="compact-meta">
-								<span>{project.data.period}</span>
-								<Status status={project.data.status} />
-							</span>
+							<span class="compact-meta">{project.data.period}</span>
 						</li>
 					))
 				}

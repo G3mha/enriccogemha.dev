@@ -61,11 +61,6 @@
 	--rule: #e3ddd2;
 	--rule-strong: #cdc4b5;
 
-	/* Status dots */
-	--status-live: #2f6f3e;
-	--status-paused: #8a6d1f;
-	--status-archived: #6e675c;
-
 	/* Type scale */
 	--text-sm: 0.875rem;
 	--text-base: 1rem;
@@ -111,10 +106,6 @@
 
 		--rule: #2e2922;
 		--rule-strong: #453d33;
-
-		--status-live: #6fbf7f;
-		--status-paused: #d9b64e;
-		--status-archived: #9b9388;
 	}
 }
 
@@ -136,10 +127,6 @@
 
 	--rule: #2e2922;
 	--rule-strong: #453d33;
-
-	--status-live: #6fbf7f;
-	--status-paused: #d9b64e;
-	--status-archived: #9b9388;
 }
 
 /* ===========================================================

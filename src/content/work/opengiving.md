@@ -1,7 +1,6 @@
 ---
 title: OpenGiving
 summary: A marketplace where sellers route part of each sale to a fundraising campaign, running as a web app, an iOS app and an Android app on one API.
-status: live
 period: May 2025 – Jun 2026
 featured: true
 job: true

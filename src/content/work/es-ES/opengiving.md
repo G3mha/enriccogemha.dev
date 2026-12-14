@@ -6,7 +6,6 @@ links:
   - App Store
   - Google Play
   - opengiving.us
-  - Esquema público de la API
 ---
 
 Una app web en Next.js, una app de iOS en SwiftUI, una app de Android en Kotlin y un backend en FastAPI.

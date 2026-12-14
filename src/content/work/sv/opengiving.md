@@ -6,7 +6,6 @@ links:
   - App Store
   - Google Play
   - opengiving.us
-  - Publikt API-schema
 ---
 
 En webbapp i Next.js, en iOS-app i SwiftUI, en Android-app i Kotlin och en backend i FastAPI.

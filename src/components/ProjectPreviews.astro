@@ -4,7 +4,7 @@
  * name, and this renders the cards from the Work collection, so a card always
  * says what the project page says. There are two kinds:
  *
- * ids: a summary card (icon or logos, title, dates, status and summary), for
+ * ids: a summary card (icon or logos, title, dates and summary), for
  *   links in running text. Its name is the project id, which the logo
  *   components take as their preview prop.
  * openings: the opening of the project's write-up, for the Work entries and
@@ -18,7 +18,6 @@
 import PreviewCard from './PreviewCard.astro';
 import { getWork } from '../data/work';
 import { localeOf } from '../i18n';
-import Status from './Status.astro';
 import PinPagLogo from './PinPagLogo.astro';
 import RoboCupLogo from './RoboCupLogo.astro';
 import LuaLogo from './LuaLogo.astro';
@@ -90,10 +89,7 @@ const titleLogos = { robocup: RoboCupLogo, pinpag: PinPagLogo, lua: LuaLogo, swi
 				{data.icon && <img class="preview-icon" src={data.icon} alt="" width="44" height="44" decoding="async" />}
 				<div>
 					<p class="preview-title">{!data.icon && data.logos.map((l) => titleLogos[l as keyof typeof titleLogos]).filter(Boolean).map((Logo) => <><Logo linked={false} decorative />{' '}</>)}{data.title}</p>
-					<p class="preview-meta">
-						<span>{data.period}</span>
-						<Status status={data.status} />
-					</p>
+					<p class="preview-meta">{data.period}</p>
 				</div>
 			</div>
 			<p class="preview-summary">{data.summary}</p>

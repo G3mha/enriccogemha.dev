@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Status from '../../../components/Status.astro';
 import Tags from '../../../components/Tags.astro';
 import RoboCupLogo from '../../../components/RoboCupLogo.astro';
 import PinPagLogo from '../../../components/PinPagLogo.astro';
@@ -45,7 +44,6 @@ const pageLogos = data.logos.flatMap((l) => (l in largeLogos ? [largeLogos[l as 
 			<div class:list={['head', data.icon && 'has-icon']}>
 				{data.icon && <img class="page-icon" src={data.icon} alt="" width="48" height="48" decoding="async" />}
 				<h1>{data.title}</h1>
-				<Status status={data.status} />
 			</div>
 			<p class="summary"><MarkedText text={data.summary} logos={data.logos} /></p>
 			<dl class="meta">

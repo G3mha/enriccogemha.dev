@@ -35,7 +35,6 @@ export interface Strings {
 		play: string;
 		theHeadline: string;
 	};
-	status: { live: string; paused: string; unreleased: string; archived: string };
 	builtWith: string;
 	home: {
 		certifications: string;
@@ -132,7 +131,6 @@ const en: Strings = {
 		play: 'Play',
 		theHeadline: ' the headline',
 	},
-	status: { live: 'Live', paused: 'Paused', unreleased: 'Built, not released', archived: 'Archived' },
 	builtWith: 'Built with',
 	home: {
 		certifications: 'Certifications',
@@ -235,7 +233,6 @@ const ptBR: Strings = {
 		play: 'Continuar',
 		theHeadline: ' a manchete',
 	},
-	status: { live: 'No ar', paused: 'Pausado', unreleased: 'Pronto, não lançado', archived: 'Arquivado' },
 	builtWith: 'Feito com',
 	home: {
 		certifications: 'Certificações',
@@ -338,7 +335,6 @@ const esES: Strings = {
 		play: 'Reanudar',
 		theHeadline: ' el titular',
 	},
-	status: { live: 'En línea', paused: 'En pausa', unreleased: 'Hecho, sin publicar', archived: 'Archivado' },
 	builtWith: 'Hecho con',
 	home: {
 		certifications: 'Certificaciones',
@@ -441,7 +437,6 @@ const sv: Strings = {
 		play: 'Spela upp',
 		theHeadline: ' rubriken',
 	},
-	status: { live: 'I drift', paused: 'Pausat', unreleased: 'Byggt, inte släppt', archived: 'Arkiverat' },
 	builtWith: 'Byggt med',
 	home: {
 		certifications: 'Certifieringar',

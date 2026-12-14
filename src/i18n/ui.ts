@@ -44,7 +44,7 @@ export interface Strings {
 		earlier: string;
 		photoAlt: string;
 		/** The one-line description under each app in Things you can install. */
-		apps: Record<'opengiving' | 'trophy-rooms' | 'pacbag' | 'zeropunch', string>;
+		apps: Record<'opengiving' | 'trophy-rooms' | 'pacbag' | 'flags' | 'zeropunch', string>;
 	};
 	about: {
 		title: string;
@@ -145,6 +145,7 @@ const en: Strings = {
 			opengiving: 'Buy and sell goods and services. It all helps someone in need.',
 			'trophy-rooms': 'Tracks your achievements and game collection.',
 			pacbag: 'Tracks what’s in each bag and weighs it against the airline limit.',
+			flags: 'Puts a country flag on your watch face, lock screen or home screen.',
 			zeropunch: 'A field app for construction crews, built at',
 		},
 	},
@@ -255,6 +256,7 @@ const ptBR: Strings = {
 			opengiving: 'Compre e venda produtos e serviços. Tudo ajuda alguém que precisa.',
 			'trophy-rooms': 'Acompanha suas conquistas e sua coleção de jogos.',
 			pacbag: 'Registra o que vai em cada mala e compara o peso com o limite da companhia aérea.',
+			flags: 'Coloca a bandeira de um país no mostrador do relógio, na tela de bloqueio ou na tela inicial.',
 			zeropunch: 'Um app de campo para equipes de obra, feito na',
 		},
 	},
@@ -365,6 +367,7 @@ const esES: Strings = {
 			opengiving: 'Compra y vende bienes y servicios. Todo ayuda a alguien que lo necesita.',
 			'trophy-rooms': 'Lleva el registro de tus logros y de tu colección de juegos.',
 			pacbag: 'Registra lo que llevas en cada maleta y compara el peso con el límite de la aerolínea.',
+			flags: 'Pone la bandera de un país en la esfera del reloj, en la pantalla de bloqueo o en la de inicio.',
 			zeropunch: 'Una app de campo para cuadrillas de obra, hecha en',
 		},
 	},
@@ -475,6 +478,7 @@ const sv: Strings = {
 			opengiving: 'Köp och sälj varor och tjänster. Allt hjälper någon som behöver det.',
 			'trophy-rooms': 'Håller koll på dina prestationer och din spelsamling.',
 			pacbag: 'Håller koll på vad som ligger i varje väska och väger det mot flygbolagets gräns.',
+			flags: 'Sätter en nationsflagga på urtavlan, låsskärmen eller hemskärmen.',
 			zeropunch: 'En fältapp för byggarbetslag, byggd på',
 		},
 	},

@@ -3,6 +3,7 @@ title: Flags
 summary: Um app para iOS e watchOS que coloca a bandeira de um país no mostrador do relógio, na tela de bloqueio ou num widget da tela inicial.
 role: Autor único, 4 dias de desenvolvimento.
 links:
+  - App Store
   - Código-fonte
 ---
 
@@ -26,4 +27,4 @@ Descobrir isso levou mais tempo do que corrigir, que é a proporção de costume
 
 252 países e territórios, 248 com arte embutida e 4 caindo para emoji, agrupados em cinco continentes e nenhum de fora. Um único archive carrega quatro targets: o app iOS, sua extensão de widget, o app de relógio e sua extensão de complicação. 63 testes, todos passando, cobrindo o registro e a camada de favoritos.
 
-Não está na App Store. O build está arquivado e a página da loja está enviada, e até a Apple aprovar, a palavra honesta é não lançado.
+A Apple aprovou e o app está na App Store.

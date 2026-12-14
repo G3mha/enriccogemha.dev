@@ -3,6 +3,7 @@ title: Flags
 summary: En app för iOS och watchOS som sätter en nationsflagga på urtavlan, låsskärmen eller en widget på hemskärmen.
 role: Ensam upphovsman, 4 dagars utveckling.
 links:
+  - App Store
   - Källkod
 ---
 
@@ -26,4 +27,4 @@ Att hitta det tog längre tid än att rätta det, vilket är det vanliga förhå
 
 252 länder och territorier, 248 med medföljande grafik och 4 som faller tillbaka på emoji, grupperade i fem kontinenter utan att någon blir över. Ett enda arkiv bär fyra targets: iOS-appen, dess widget-extension, klockappen och dess komplikations-extension. 63 tester, alla gröna, som täcker registret och favoritlagret.
 
-Den finns inte på App Store. Bygget är arkiverat och butikssidan uppladdad, och tills Apple godkänner den är det ärliga ordet inte släppt.
+Apple godkände den, och den finns på App Store.

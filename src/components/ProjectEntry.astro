@@ -72,8 +72,9 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 <style>
 	/* The icon hangs beside the name and the dates, and everything else lines
 	   up under the name. On phones the store badges and links follow the
-	   tags; from 48em they sit in a column on the right, beside the name and
-	   the dates, so they don't need rows of their own. */
+	   tags. From 48em an entry is three columns: the icon, the words, and the
+	   badges and links, which run down the right beside the words instead of
+	   sharing rows with them. */
 	.entry {
 		display: grid;
 		grid-template-columns: 2.75rem minmax(0, 1fr);
@@ -88,18 +89,22 @@ const links = data.links.filter((link) => !badgeFor(link.href));
 
 	/* The right column is at most 17rem, a little more than two badges side
 	   by side, so a long row of links wraps there instead of squeezing the
-	   name onto two lines. */
+	   name onto two lines. The last row is 1fr so that when the badges and
+	   links are taller than the name and the dates, the extra height goes
+	   under the summary, not between the dates and the summary. */
 	@media (min-width: 48em) {
 		.entry {
 			grid-template-columns: 2.75rem minmax(0, 1fr) fit-content(17rem);
+			grid-template-rows: auto auto 1fr;
 			grid-template-areas:
 				'icon head actions'
 				'icon period actions'
-				'. body body';
+				'. body actions';
 		}
 
 		.actions {
 			align-items: flex-end;
+			margin-left: 1.5rem;
 		}
 
 		.stores,
